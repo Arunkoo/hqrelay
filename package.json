@@ -5,7 +5,11 @@
   "main": "index.js",
   "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "db:migrate:perf": "cross-env DB_ENV=perf drizzle-kit migrate",
+    "db:migrate:prod": "cross-env DB_ENV=prod drizzle-kit migrate",
+    "db:studio:perf": "cross-env DB_ENV=perf drizzle-kit studio",
+    "db:studio:prod": "cross-env DB_ENV=prod drizzle-kit studio"
   },
   "keywords": [],
   "author": "",
@@ -17,6 +21,7 @@
   ],
   "devDependencies": {
     "@types/node": "^25.8.0",
+    "cross-env": "^10.1.0",
     "drizzle-kit": "^0.31.10",
     "ts-node": "^10.9.2",
     "typescript": "^6.0.3"
