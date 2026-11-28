@@ -22,3 +22,6 @@ logs
 # IDE
 .vscode/
 .idea/
+
+# Perf test secrets (seeded HMAC keys)
+perf/projects.json
