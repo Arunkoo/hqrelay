@@ -6,9 +6,9 @@ const envFiles = {
   prod: "apps/receiver/.env",
 } as const;
 
-const target = (process.env.DB_ENV ?? "perf") as keyof typeof envFiles;
+const target = (process.env.APP_ENV ?? "perf") as keyof typeof envFiles;
 const path = envFiles[target];
-if (!path) throw new Error(`Unknown DB_ENV "${target}" (use perf | prod)`);
+if (!path) throw new Error(`Unknown APP_ENV "${target}" (use perf | prod)`);
 
 config({ path, override: true });
 
@@ -26,7 +26,7 @@ try {
 }
 if (target === "perf" && !LOCAL_HOSTS.has(dbHost)) {
   throw new Error(
-    `Refusing to run: DB_ENV=perf but DATABASE_URL host is "${dbHost}" (expected localhost). Check ${path}.`,
+    `Refusing to run: APP_ENV=perf but DATABASE_URL host is "${dbHost}" (expected localhost). Check ${path}.`,
   );
 }
 
